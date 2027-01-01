@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8" /><title>Planificador de Estabilidad de Viales</title>
+<style>
+  body { width:340px; margin:0; padding:14px; font-family:system-ui,sans-serif; background:#0b1320; color:#edf2f7; }
+  h1 { font-size:1.05rem; margin:0 0 10px; color:#f58220; }
+  label { display:block; font-size:.78rem; color:#9fb0c7; margin:8px 0 3px; }
+  select,input { width:100%; padding:7px; border-radius:6px; border:1px solid #2d4266; background:#131f33; color:#edf2f7; box-sizing:border-box; }
+  .res { margin-top:12px; padding:10px; background:#131f33; border:1px solid #223452; border-radius:8px; font-size:.85rem; }
+  .foot { margin-top:10px; font-size:.72rem; color:#9fb0c7; }
+</style></head>
+<body>
+  <h1>Planificador de Estabilidad de Viales</h1>
+  <label for="perfil">Condición de almacenamiento</label>
+  <select id="perfil">
+    <option value="liofilizado_-20">Liofilizado a -20 °C</option>
+    <option value="liofilizado_4" selected>Liofilizado a 2–8 °C</option>
+    <option value="liofilizado_22">Liofilizado a 20–25 °C</option>
+    <option value="solucion_-20">Alícuotas en solución a -20 °C</option>
+    <option value="solucion_4">Solución refrigerada a 2–8 °C</option>
+    <option value="solucion_22">Solución a 20–25 °C</option>
+  </select>
+  <label for="solvente">Solvente de trabajo</label>
+  <select id="solvente">
+    <option value="solucion_bac">Agua bacteriostática (0.9%)</option>
+    <option value="agua_esteril">Agua estéril grado laboratorio</option>
+    <option value="pbs">Buffer PBS pH 7.2</option>
+    <option value="dmso">DMSO anhidro</option>
+  </select>
+  <label for="ciclos">Ciclos congelación-descongelación</label>
+  <input id="ciclos" type="number" min="0" max="20" value="0" />
+  <label for="dias">Días transcurridos</label>
+  <input id="dias" type="number" min="0" max="1000" value="5" />
+  <div class="res" id="res"></div>
+  <div class="foot">Solo para uso en laboratorio e investigación. No es consejo médico.</div>
+  <script type="module" src="popup.js"></script>
+</body></html>
